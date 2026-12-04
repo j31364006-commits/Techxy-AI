@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Techxy AI</title>
+<link rel="icon" href="assets/techxy-ai-logo.webp" type="image/webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="Techxy.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <img class="topbar-logo" src="assets/techxy-ai-logo.webp" alt="Techxy AI logo">
+  </div>
+  <a class="topbar-brand" href="#" aria-label="Techxy home">
+    <span>TECHXY</span>
+  </a>
+  <button class="login-button" type="button">LOG IN</button>
+</header>
+<button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation menu" hidden></button>
+<div class="app">
+  <aside id="sidebar" class="sidebar" aria-label="Sidebar navigation">
+    <button id="newChat" class="new-chat" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      New chat
+    </button>
+
+    <nav class="side-nav" aria-label="Main navigation">
+      <button class="side-item" type="button" data-action="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        Search chats
+      </button>
+      <button class="side-item" type="button" data-action="library">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+        Library
+      </button>
+      <button class="side-item" type="button" data-action="settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.5V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.7 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.5 14h-.2v-2.5h.2A1.7 1.7 0 0 0 8 10.5a1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.5 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+        Settings
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar">JM</div>
+      <div>
+        <strong>Jagan Mohan Reddy</strong>
+        <span>Free plan</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="welcome" class="welcome">
+      <h1>How can I help you <span class="accent">today?</span></h1>
+      <div class="chips">
+        <button type="button" class="chip" data-prompt="Write a simple JavaScript function that adds two numbers.">Write code</button>
+        <button type="button" class="chip" data-prompt="Explain what an API is in simple words.">Explain a topic</button>
+        <button type="button" class="chip" data-prompt="Give me 5 project ideas for a beginner web developer.">Brainstorm ideas</button>
+        <button type="button" class="chip" data-prompt="Summarize this text in 3 lines: ">Summarize text</button>
+      </div>
+    </div>
+
+    <div id="messages" class="messages" aria-live="polite"></div>
+
+    <form id="form" class="composer">
+      <input id="input" type="text" autocomplete="off" aria-label="Message Techxy AI" placeholder="Message Techxy AI…" maxlength="4000">
+      <button id="voiceToggle" class="voice-toggle" type="button" aria-label="Enable voice mode" aria-pressed="false" title="Enable voice mode">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>
+      </button>
+      <button id="send" class="send" type="submit" aria-label="Send message">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+    </form>
+    <section id="voicePopup" class="voice-popup" role="dialog" aria-modal="false" aria-labelledby="voiceTitle" hidden>
+      <button id="closeVoice" class="close-voice" type="button" aria-label="Close voice mode">×</button>
+      <div class="voice-orb" aria-hidden="true"><span></span></div>
+      <h2 id="voiceTitle">Techxy is listening</h2>
+      <p id="voiceStatus" aria-live="polite">Say “Techxy” to get started.</p>
+    </section>
+    <p class="note">Techxy AI can make mistakes. Check important information. TECHXY AI made by E Jagan mohan reddy</p>
+  </main>
+</div>
+<script src="Techxy.js"></script>
+</body>
+</html>
