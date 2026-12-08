@@ -5,7 +5,7 @@ import express from "express";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import cors from "cors";
 
-if (!process.env.GEMINI_API_KEY) {
+if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY) {
   console.error("Missing GEMINI_API_KEY. Create a .env file (see .env.example).");
   process.exit(1);
 }
